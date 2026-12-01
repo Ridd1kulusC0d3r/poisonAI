@@ -1,19 +1,13 @@
 # Guia de navegação
 
-| Camada | Onde |
+| Para consultar | Material |
 |---|---|
-| Site interativo: catálogo com filtros, tipos de estudo, linha do tempo, atores, cadeia de ataque em sete etapas, ofensiva, defesa, agenda, pautas | [`site/index.html`](../site/index.html) |
-| Dados abertos, um JSON por tema | [`data/`](../data/) |
-| Bibliografia BibTeX gerada | [`data/referencias.bib`](../data/referencias.bib) |
-| **Ordem de leitura por score: comece por aqui** | [`docs/LEITURA.md`](LEITURA.md) |
-| Catálogo por tipo de estudo | [`docs/CATALOGO.md`](CATALOGO.md) |
-| Análise de hipóteses concorrentes, indicadores, cenários e julgamentos com linguagem estimativa | [`docs/HIPOTESES.md`](HIPOTESES.md) |
-| Recorte brasileiro: cibercrime financeiro, eleições de 2026, lusofonia | [`docs/BRASIL.md`](BRASIL.md) |
-| Agenda: 40 perguntas, lacunas, fases | [`docs/AGENDA.md`](AGENDA.md) |
-| Registro de conferência e correções | [`docs/CONFERENCIA.md`](CONFERENCIA.md) |
-| Atores com rótulos de fornecedor preservados | [`docs/ATORES.md`](ATORES.md) |
-| Pautas para episódios | [`docs/PAUTAS.md`](PAUTAS.md) |
-| Experimento de brinquedo: dose-resposta de envenenamento num RAG BM25 | [`scripts/dose_resposta.py`](../scripts/dose_resposta.py) |
+| Caso documentado e evolução da linha de pesquisa | [Ficha canônica do lote de CVEs](CASO-SQLITE.md) · [Dossiê 6](VIRADA.md) · [Piloto de retratações](RETRATACOES.md) |
+| Medição sintética da defesa na admissão | [Resultados e método](MEDICAO-PORTAO.md) · [Demonstrações](DEMOS.md) |
+| Bibliografia e catálogo | [Ordem de leitura](LEITURA.md) · [Catálogo por tipo de estudo](CATALOGO.md) · [Dossiê 7](DOSSIE7.md) · [BibTeX](../data/referencias.bib) |
+| Julgamentos e qualidade das fontes | [Hipóteses concorrentes](HIPOTESES.md) · [Conferências e correções](CONFERENCIA.md) · [Metodologia](../METODOLOGIA.md) |
+| Brasil, lusofonia e rótulos de atores | [Brasil](BRASIL.md) · [Atores](ATORES.md) |
+| Perguntas em aberto e divulgação | [Agenda de pesquisa](AGENDA.md) · [Pautas](PAUTAS.md) |
+| Dados, reprodução e autoria | [Dados](../data/) · [Contribuição](../CONTRIBUTING.md) · [Citação](../CITATION.cff) · [Ética](../ETICA.md) |
 
-
-[Voltar à apresentação do projeto](../README.md)
+[Explorar o site interativo](https://ridd1kulusc0d3r.github.io/poisonAI/) · [Voltar ao README](../README.md)

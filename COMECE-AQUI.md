@@ -1,11 +1,9 @@
 # Comece aqui
 
-Uma ação por vez. Marque e passe para a próxima.
-
-- [ ] **1. Abra [docs/LEITURA.md](docs/LEITURA.md)** e leia o primeiro trabalho da lista “Leia primeiro”. Só ele.
-- [ ] **2. Leia a aba Inteligência** até a matriz de hipóteses. Clique em uma célula que você discorda.
-- [ ] **3. Abra um trabalho “Dossiê A”** no catálogo, confira um número no original e marque “Conferi no original”.
-- [ ] **4. Rode `make dose`** e veja com quantos documentos falsos a atribuição vira.
-- [ ] **5. Escolha uma pergunta** de prioridade alta em [docs/AGENDA.md](docs/AGENDA.md) e escreva o primeiro passo dela.
-
-Pronto. O resto é repetir o passo 3.
+| Se você quer… | Faça isto primeiro |
+|---|---|
+| Avaliar o custo de uma defesa de ingestão | Compare os denominadores na [medição do portão](docs/MEDICAO-PORTAO.md) e abra a [demonstração guiada](docs/DEMOS.md). |
+| Conferir um caso em fontes abertas | Leia a [ficha canônica do lote de CVEs](docs/CASO-SQLITE.md) e confira o histórico de um registro na lista oficial. |
+| Entender os julgamentos da pesquisa | Abra a [matriz de hipóteses](docs/HIPOTESES.md), escolha uma conclusão e rastreie as evidências que a sustentam. |
+| Construir uma bibliografia | Use a [ordem de leitura](docs/LEITURA.md), confira um trabalho no original e consulte o [guia de documentação](docs/README.md). |
+| Reproduzir ou propor uma correção | Veja os comandos e as fontes no [guia de contribuição](CONTRIBUTING.md). |

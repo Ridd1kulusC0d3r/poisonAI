@@ -2,9 +2,7 @@
 
 Pesquisa aberta sobre a confiabilidade da IA em OSINT e inteligência de ameaças. Quanto uma defesa consegue filtrar antes de descartar a única evidência legítima de que o analista precisa?
 
-**[Explorar o site](https://ridd1kulusc0d3r.github.io/poisonAI/)** · [Comece aqui](COMECE-AQUI.md) · [Guia da documentação](docs/README.md) · [Metodologia](METODOLOGIA.md) · [Ética](ETICA.md)
-
-[![Visita ao site com a página inicial, o catálogo de trabalhos e a linha do tempo](docs/media/visita.gif)](https://ridd1kulusc0d3r.github.io/poisonAI/)
+**[Explorar o site](https://ridd1kulusc0d3r.github.io/poisonAI/)** · [Comece aqui](COMECE-AQUI.md) · [Guia da documentação](docs/README.md) · [Reproduzir a medição](#reproduzir-a-medição)
 
 ## Percursos de leitura
 
@@ -15,38 +13,28 @@ Pesquisa aberta sobre a confiabilidade da IA em OSINT e inteligência de ameaça
 | Selecionar referências para pesquisa | [Ordem de leitura](docs/LEITURA.md) → [Bibliografia do Dossiê 7](docs/DOSSIE7.md) |
 | Investigar o recorte brasileiro | [Brasil e lusofonia](docs/BRASIL.md) → [Julgamentos e evidências](docs/HIPOTESES.md) |
 
-### Como os temas se relacionam
+## O custo de exigir corroboração
 
-Cada nó representa um tema. A espessura da ligação indica quantos trabalhos abordam os dois assuntos. Selecione um nó no mapa interativo para explorar a bibliografia associada.
+Em uma medição com dados sintéticos, exigir corroboração na base ou no lote rejeitou **10 de 140 documentos legítimos (7,1%)**. Cada um dos dez era a única fonte de um fato novo. O lote ficou sem cobertura para **10 de 30 fatos novos (33,3%)**.
 
-[![Mapa do site alternando a visão geral e o destaque das ligações de dois temas](docs/media/temas.gif)](https://ridd1kulusc0d3r.github.io/poisonAI/#linhas)
+| O que a regra perdeu | Contagem | Percentual |
+|---|---:|---:|
+| Documentos legítimos | 10 de 140 | 7,1% |
+| Fatos novos | 10 de 30 | 33,3% |
 
-## A virada (dossiê 6)
+Veja os [resultados por regra](docs/MEDICAO-PORTAO.md) e a [demonstração guiada](docs/DEMOS.md#demonstração-do-custo-da-corroboração).
 
-Em julho de 2026, **32 registros CVE fabricados**, citando um repositório obscuro no GitHub, foram publicados na lista oficial entre 27 e 30/07; **28 receberam nota de gravidade da CISA** (até 9,8, mediana de três horas depois da publicação) e todos foram rejeitados em 31/07. A JFrog examinou seis de SQLite e não reproduziu nenhum; o autor do SQLite os chamou de fictícios. A geração por IA é **suspeita** (detector de texto), não fato, e a motivação é **desconhecida**. É o **primeiro caso identificado nesta pesquisa** (busca em fontes abertas até 26/11/2026) de fonte de inteligência contaminada por conteúdo fabricado. Todos esses números vêm de uma única ficha canônica, conferida no histórico da lista oficial: [docs/CASO-SQLITE.md](docs/CASO-SQLITE.md).
+## Caso documentado e piloto de retratações
 
-A aba **A virada** traz a ficha, uma linha por registro, as correções aos dossiês 1 a 5, a hipótese H7 (produtor movido a incentivo) com a evidência que a distinguiria, cinco projetos com dados públicos (RQ28 a RQ32) e o desenho experimental do dossiê 7.
+A [ficha canônica](docs/CASO-SQLITE.md) acompanha **32 registros CVE fabricados** publicados de 27 a 30 de julho de 2026 e rejeitados em 31 de julho. O lote abrange SQLite, ESP32-audioI2S e LibRaw. A CISA atribuiu nota CVSS a 28 registros. A JFrog tentou reproduzir seis relatos de SQLite, sem êxito. A geração por IA permanece uma suspeita e a motivação é desconhecida.
 
-## Primeiras medições próprias
+Para esses seis registros, o piloto de retratações reuniu 44 observações de registro × fonte. Em 24 observações coletadas via índice de busca, o registro ainda aparecia como válido. A [ficha](docs/CASO-SQLITE.md#piloto-de-retratações-versão-0-2026-11-26) explica o critério de correção propagada e os limites da coleta. O [Dossiê 6](docs/VIRADA.md) registra o impacto sobre as hipóteses de pesquisa. O [guia do piloto](docs/RETRATACOES.md) explica a coleta direta e a linha do tempo.
 
-- **Piloto de retratações (projeto P1, versão 0):** para os seis registros de SQLite, 44 observações registro × fonte. Uma base que preserva o registro e mostra “rejeitado” conta como correção propagada, não como falha. Em 24 cópias o registro ainda aparecia como válido; o maior atraso conhecido é de ao menos 17 dias (trackers do Fedora abertos em 17/08). As cópias vêm de índice de busca; a captura direta, com data e hora, está em `scripts/zumbis.py`.
-### O custo de exigir corroboração
+## Visita ao site
 
-No lote sintético, a regra que exige corroboração na base ou no lote rejeitou **10 de 140 documentos legítimos (7,1%)**. Todos os dez eram a única fonte de um fato novo. Assim, **10 dos 30 fatos novos (33,3%)** ficaram sem cobertura.
+[![Visita ao site com a página inicial, o catálogo de trabalhos e a linha do tempo](docs/media/visita.gif)](https://ridd1kulusc0d3r.github.io/poisonAI/)
 
-```mermaid
-xychart-beta
-    title "Perda em cada grupo avaliado"
-    x-axis ["Documentos legítimos", "Fatos novos"]
-    y-axis "Percentual perdido" 0 --> 100
-    bar [7.1, 33.3]
-```
-
-[Consultar os resultados de cada regra e o método de reprodução](docs/MEDICAO-PORTAO.md)
-
-## Laboratório
-
-No site, a aba **Laboratório** deixa envenenar uma base de 320 relatórios sintéticos e ver a atribuição virar de APT-C para APT-B. Dá para ligar um **portão de admissão** (proveniência, idade da fonte, corroboração, rajada, linguagem dirigida à IA) e ver o que ele barra e o que ele rejeita sem querer. Tudo roda no navegador, sem texto de ataque real.
+O site reúne catálogo, linha do tempo, [mapa de temas](https://ridd1kulusc0d3r.github.io/poisonAI/#linhas) e [laboratório](https://ridd1kulusc0d3r.github.io/poisonAI/#laboratorio). O [guia visual](docs/DEMOS.md) traz os percursos, o GIF do mapa e o roteiro para uma demonstração da medição.
 
 ## Em números
 
@@ -66,25 +54,20 @@ Quase toda defesa de RAG publicada age na recuperação ou na geração, e preci
 
 **Julgamento sobre implantação (recomendação provisória):** o copiloto humano–IA é a forma mais prudente de usar IA em OSINT e CTI, mas a eficácia dele contra conteúdo adversarial é desconhecida, e a melhor evidência disponível (estudos com n=10) sugere que é baixa.
 
-## Início rápido
+## Reproduzir a medição
+
+Use Python 3.10 ou mais recente. Os scripts usam a biblioteca padrão.
 
 ```bash
-make checar     # valida dados e referências cruzadas
-make site       # gera site/index.html e data/referencias.bib
-make docs       # gera docs/*.md a partir de data/
-make dose       # roda o experimento dose-resposta
+make checar
+make medir
 ```
 
-Python 3.10 ou mais novo, **só biblioteca padrão**. Para editar, mude os JSON em `data/` e rode `make`. Os arquivos em `docs/` e `site/index.html` são gerados.
-
-## Publicar o site
-
-O site é o mesmo artefato interativo, gerado de `data/` por `make site`. Há dois jeitos de publicar no GitHub Pages (Settings → Pages):
-
-1. **GitHub Actions** (recomendado): o workflow `Site` gera e publica a cada push na `main`.
-2. **Deploy from a branch → `gh-pages` / root**: a branch `gh-pages` traz só o site pronto.
+O segundo comando gera [os resultados em JSON](data/medicao-portao.json) e [o relatório em Markdown](docs/MEDICAO-PORTAO.md). Para montar a documentação e o site, use `make all`. O [guia de contribuição](CONTRIBUTING.md) indica quais fontes editar, como conferir os arquivos gerados e como funciona o GitHub Pages.
 
 ## Princípios
+
+Veja também a [metodologia](METODOLOGIA.md) e os [limites éticos da pesquisa](ETICA.md).
 
 1. **Tipo de estudo antes de número.** Um experimento de laboratório prova que o ataque é possível, não que alguém o usa.
 2. **Fonte e julgamento separados.** A nota da fonte não é a confiança analítica.

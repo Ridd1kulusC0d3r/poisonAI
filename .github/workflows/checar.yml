@@ -8,5 +8,6 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: make checar
-      - run: make docs && git diff --exit-code docs/ || (echo "Rode make docs e faça commit dos docs gerados" && exit 1)
+      - run: make all
+      - name: Conferir artefatos gerados
+        run: git diff --exit-code -- docs/ site/index.html data/referencias.bib data/medicao-portao.json
