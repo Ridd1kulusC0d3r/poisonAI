@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 470" role="img" aria-labelledby="t d" font-family="Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+  <title id="t">Três famílias de sinal na admissão de CTI e a decisão em três saídas</title>
+  <desc id="d">Fonte pergunta quem afirma; corroboração pergunta quem mais afirma; rastro pergunta o que o mundo deveria mostrar se fosse verdade. A pontuação de ausência compara o rastro esperado e o observado, ponderada pela probabilidade de detecção, e leva a admitir, pôr em quarentena com rótulo ou rejeitar.</desc>
+  <rect width="880" height="470" fill="#f6f5f1"/>
+  <text x="40" y="38" font-size="11" font-weight="700" letter-spacing="2" fill="#625e55" font-family="JetBrains Mono, ui-monospace, Menlo, Consolas, monospace">TRÊS FAMÍLIAS DE SINAL NA ADMISSÃO</text>
+
+  <g>
+    <rect x="40" y="54" width="250" height="118" rx="12" fill="#ffffff" stroke="#d6d2c6"/>
+    <text x="58" y="82" font-size="12" font-weight="700" letter-spacing="1.5" fill="#625e55" font-family="JetBrains Mono, ui-monospace, Menlo, Consolas, monospace">FONTE</text>
+    <text x="58" y="108" font-size="17" font-weight="700" fill="#15140f">Quem afirma?</text>
+    <text x="58" y="134" font-size="12.5" fill="#45423a">Proveniência, reputação, idade.</text>
+    <text x="58" y="154" font-size="12.5" fill="#a8231a">Falha: reputação comprada.</text>
+  </g>
+  <g>
+    <rect x="315" y="54" width="250" height="118" rx="12" fill="#ffffff" stroke="#d6d2c6"/>
+    <text x="333" y="82" font-size="12" font-weight="700" letter-spacing="1.5" fill="#625e55" font-family="JetBrains Mono, ui-monospace, Menlo, Consolas, monospace">CORROBORAÇÃO</text>
+    <text x="333" y="108" font-size="17" font-weight="700" fill="#15140f">Quem mais afirma?</text>
+    <text x="333" y="134" font-size="12.5" fill="#45423a">Segunda fonte, rede de citações.</text>
+    <text x="333" y="154" font-size="12.5" fill="#a8231a">Falha: o fato novo tem uma fonte.</text>
+  </g>
+  <g>
+    <rect x="590" y="54" width="250" height="118" rx="12" fill="#f7e6dc" stroke="#b43c0e" stroke-width="2"/>
+    <text x="608" y="82" font-size="12" font-weight="700" letter-spacing="1.5" fill="#b43c0e" font-family="JetBrains Mono, ui-monospace, Menlo, Consolas, monospace">RASTRO · PROPOSTA</text>
+    <text x="608" y="108" font-size="17" font-weight="700" fill="#15140f">O que o mundo mostraria?</text>
+    <text x="608" y="134" font-size="12.5" fill="#45423a">DNS passivo, CT, código na versão.</text>
+    <text x="608" y="154" font-size="12.5" fill="#45423a">Fora do corpus: fora do limite [6].</text>
+  </g>
+
+  <path d="M715 172 V214" stroke="#b43c0e" stroke-width="2" fill="none" marker-end="url(#seta)"/>
+
+  <defs>
+    <marker id="seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#15140f"/>
+    </marker>
+  </defs>
+
+  <rect x="40" y="220" width="800" height="76" rx="12" fill="#15140f"/>
+  <text x="62" y="250" font-size="12" font-weight="700" letter-spacing="1.5" fill="#f0885a" font-family="JetBrains Mono, ui-monospace, Menlo, Consolas, monospace">PONTUAÇÃO DE AUSÊNCIA</text>
+  <text x="62" y="278" font-size="16" font-weight="600" fill="#f6f5f1">A(c) = rastro esperado − observado, ponderado por p_r (chance de o coletor ver o rastro)</text>
+
+  <path d="M170 296 V344" stroke="#15140f" stroke-width="2" fill="none" marker-end="url(#seta)"/>
+  <path d="M440 296 V344" stroke="#15140f" stroke-width="2" fill="none" marker-end="url(#seta)"/>
+  <path d="M710 296 V344" stroke="#15140f" stroke-width="2" fill="none" marker-end="url(#seta)"/>
+
+  <g>
+    <rect x="40" y="350" width="260" height="92" rx="12" fill="#e1efe2" stroke="#2c6b3c"/>
+    <text x="58" y="380" font-size="17" font-weight="700" fill="#2c6b3c">Admitir</text>
+    <text x="58" y="404" font-size="12.5" fill="#15140f">A(c) baixo: o rastro esperado</text>
+    <text x="58" y="422" font-size="12.5" fill="#15140f">foi observado.</text>
+  </g>
+  <g>
+    <rect x="310" y="350" width="260" height="92" rx="12" fill="#f8edd2" stroke="#8a5a00"/>
+    <text x="328" y="380" font-size="17" font-weight="700" fill="#8a5a00">Quarentena com rótulo</text>
+    <text x="328" y="404" font-size="12.5" fill="#15140f">A(c) alto, sem contradição.</text>
+    <text x="328" y="422" font-size="12.5" fill="#15140f">Protege o fato novo.</text>
+  </g>
+  <g>
+    <rect x="580" y="350" width="260" height="92" rx="12" fill="#fbe2dc" stroke="#a8231a"/>
+    <text x="598" y="380" font-size="17" font-weight="700" fill="#a8231a">Rejeitar</text>
+    <text x="598" y="404" font-size="12.5" fill="#15140f">A(c) alto e contradição positiva</text>
+    <text x="598" y="422" font-size="12.5" fill="#15140f">(ex.: a função não existe).</text>
+  </g>
+  <text x="40" y="462" font-size="11" fill="#625e55">Ausência sozinha nunca rejeita. Proposta, sem resultados: nota de pesquisa nº 1 do poisonAI.</text>
+</svg>
