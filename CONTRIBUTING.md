@@ -9,6 +9,7 @@ Para sugerir uma correção, inclua o arquivo ou identificador do item, a afirma
 | Catálogo, agenda, atores, hipóteses e dados do caso | JSON correspondente em [data/](data/) | `make checar site docs` |
 | Interface do site | [site/template.html](site/template.html) | `make site` |
 | Medição do portão | [scripts/medir_portao.py](scripts/medir_portao.py) | `make medir site` |
+| Notas de pesquisa | `docs/NOTA-*.md` | `make notas` (gera `site/notas/`) |
 | Navegação e instruções editoriais | [README.md](README.md), [COMECE-AQUI.md](COMECE-AQUI.md), [docs/README.md](docs/README.md) e [docs/DEMOS.md](docs/DEMOS.md) | Edição direta |
 
 O site e o BibTeX são gerados por `make site`. Os documentos com cabeçalho de geração indicam o script responsável. Os GIFs em [docs/media/](docs/media/) são capturas editoriais.
