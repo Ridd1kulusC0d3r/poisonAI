@@ -12,6 +12,7 @@ Pesquisa aberta sobre a confiabilidade da IA em OSINT e inteligência de ameaça
 | Avaliar o custo de uma defesa | [Medição do portão de admissão](docs/MEDICAO-PORTAO.md) → [Laboratório interativo](https://ridd1kulusc0d3r.github.io/poisonAI/#laboratorio) |
 | Selecionar referências para pesquisa | [Ordem de leitura](docs/LEITURA.md) → [Bibliografia do Dossiê 7](docs/DOSSIE7.md) |
 | Investigar o recorte brasileiro | [Brasil e lusofonia](docs/BRASIL.md) → [Julgamentos e evidências](docs/HIPOTESES.md) |
+| Ler a proposta de detecção pela ausência na admissão | [Nota de pesquisa nº 1](docs/NOTA-01-AUSENCIA.md) → [versão no site](https://ridd1kulusc0d3r.github.io/poisonAI/notas/nota-01-ausencia.html) |
 
 ## O custo de exigir corroboração
 
@@ -46,7 +47,7 @@ Cada trabalho traz **score de leitura (0 a 100)**, **nota da fonte (A a E)**, **
 
 ## Defesa na admissão
 
-Quase toda defesa de RAG publicada age na recuperação ou na geração, e precisa conhecer a pergunta. Esta linha estuda também o portão **antes da indexação**: decidir se um lote de CTI entra na base que alimenta o assistente de SOC (RQ27). Leitura central no site (filtro “Admissão e ingestão de CTI”) e em [docs/LEITURA.md](docs/LEITURA.md).
+Quase toda defesa de RAG publicada age na recuperação ou na geração, e precisa conhecer a pergunta. Esta linha estuda também o portão **antes da indexação**: decidir se um lote de CTI entra na base que alimenta o assistente de SOC (RQ27). Leitura central no site (filtro “Admissão e ingestão de CTI”) e em [docs/LEITURA.md](docs/LEITURA.md). A [nota de pesquisa nº 1](docs/NOTA-01-AUSENCIA.md) propõe um terceiro tipo de sinal para esse portão, o rastro que o mundo deveria mostrar se a afirmação fosse verdadeira. A nota é uma proposta e ainda não traz resultados.
 
 ## Hipótese de pesquisa e julgamento sobre implantação
 

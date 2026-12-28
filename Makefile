@@ -1,10 +1,13 @@
 PY ?= python3
-.PHONY: all checar site docs dose medir caso zumbis
+.PHONY: all checar site notas docs dose medir caso zumbis
 all: checar medir site docs
 checar:
 	$(PY) scripts/construir.py --checar
-site:
+site: notas
 	$(PY) scripts/construir.py
+# notas de pesquisa: docs/NOTA-*.md viram site/notas/*.html
+notas:
+	$(PY) scripts/gerar_notas.py
 docs:
 	$(PY) scripts/gerar_docs.py
 dose:

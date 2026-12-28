@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O veneno que não deixa rastro · poisonAI</title>
+<meta name="description" content="Um portão de admissão decide, antes da indexação, se um lote de inteligência de ameaças (CTI) entra na base consultada por um assistente de SOC. As defesas que encontramos para essa etapa usam dois tipos de sinal: quem a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='96' fill='%2315140f'/%3E%3Cpath d='M96 120h320a40 40 0 0 1 40 40v170a40 40 0 0 1-40 40H246l-78 64v-64H96a40 40 0 0 1-40-40V160a40 40 0 0 1 40-40z' fill='%23B43C0E'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f5f1;--bg-2:#ecebe4;--surface:#fff;--ink:#15140f;--ink-2:#45423a;--muted:#625e55;--line:#d6d2c6;--accent:#b43c0e;--accent-soft:#f7e6dc;--warn:#8a5a00;--warn-bg:#f8edd2;
+--body:"Inter",system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#100f0d;--bg-2:#1a1916;--surface:#1c1b17;--ink:#eeebe2;--ink-2:#bdb8aa;--muted:#a29c8e;--line:#36332b;--accent:#f0885a;--accent-soft:#3a2418;--warn:#f1c66a;--warn-bg:#3a2e12;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#100f0d;--bg-2:#1a1916;--surface:#1c1b17;--ink:#eeebe2;--ink-2:#bdb8aa;--muted:#a29c8e;--line:#36332b;--accent:#f0885a;--accent-soft:#3a2418;--warn:#f1c66a;--warn-bg:#3a2e12;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.7 var(--body);-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-underline-offset:3px}
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar .in{max-width:1120px;margin:0 auto;padding:10px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px;font:600 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.bar a{color:var(--ink);text-decoration:none}
+.bar button{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:5px 12px;cursor:pointer}
+.layout{max-width:1120px;margin:0 auto;padding:40px 24px 80px;display:grid;grid-template-columns:230px minmax(0,1fr);gap:48px}
+nav.toc{position:sticky;top:72px;align-self:start;font-size:13.5px;line-height:1.45}
+nav.toc b{display:block;font:700 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+nav.toc ol{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
+nav.toc li a{display:block;padding:5px 0 5px 14px;margin-left:-2px;border-left:2px solid transparent;color:var(--ink-2);text-decoration:none}
+nav.toc li a:hover,nav.toc li a.on{color:var(--accent);border-left-color:var(--accent)}
+article{max-width:760px}
+.eyebrow{font:700 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+h1{font-size:clamp(34px,5vw,50px);line-height:1.08;letter-spacing:-.025em;margin:10px 0 8px;font-weight:800}
+.sub{font-size:21px;line-height:1.35;color:var(--ink-2);margin:0 0 28px;font-weight:500}
+h2{font-size:26px;line-height:1.2;letter-spacing:-.015em;margin:52px 0 14px;font-weight:750;scroll-margin-top:72px}
+h3{font-size:19px;margin:32px 0 8px;font-weight:700;scroll-margin-top:72px}
+p{margin:0 0 16px;overflow-wrap:anywhere}
+li{overflow-wrap:anywhere}
+hr{border:0;border-top:1px solid var(--line);margin:36px 0}
+code{font:500 .86em var(--mono);background:var(--bg-2);padding:1px 6px;border-radius:5px}
+.callout{background:var(--warn-bg);border-left:4px solid var(--warn);border-radius:10px;padding:14px 18px;margin:0 0 24px}
+.callout p{margin:0}
+figure{margin:28px 0;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px}
+figure img{display:block;width:100%;height:auto;border-radius:8px}
+.tbl{overflow-x:auto;margin:16px 0 24px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.5}
+th,td{text-align:left;vertical-align:top;padding:10px 14px;border-bottom:1px solid var(--line)}
+th{font:700 11.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--bg-2)}
+tr:last-child td{border-bottom:0}
+ul,ol{padding-left:24px;margin:0 0 18px}
+li{margin:6px 0}
+li.task{list-style:none;margin-left:-22px}
+li.task input{margin-right:8px;accent-color:var(--accent)}
+.math{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 16px;margin:16px 0 20px;text-align:center;font:400 19px/1.3 "Iowan Old Style",Georgia,"Times New Roman",serif;white-space:nowrap}
+.math sub{font-size:.7em}
+.math .frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .3em}
+.math .frac>span{padding:2px 6px}
+.math .frac>span:first-child{border-bottom:1.5px solid var(--ink)}
+.math .op{font-size:1.15em;margin-right:.1em}
+.fonte{margin-top:48px;font:500 13px/1.6 var(--mono);color:var(--muted)}
+@media (max-width:900px){.bar .in span{display:none} table{min-width:580px} .layout{grid-template-columns:minmax(0,1fr);gap:16px;padding-top:24px} nav.toc{position:static;border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--surface)}}
+@media print{.bar,nav.toc{display:none}.layout{display:block;padding:0}body{font-size:11.5pt;background:#fff}a{color:inherit}}
+</style>
+</head>
+<body>
+<div class="bar"><div class="in"><a href="../">← poisonAI</a><span>Nota de pesquisa · proposta</span><button type="button" id="tema" aria-label="Alternar tema claro e escuro">Tema</button></div></div>
+<div class="layout">
+<nav class="toc" aria-label="Seções da nota"><b>Nesta nota</b><ol><li><a href="#resumo">Resumo</a></li><li><a href="#1-motivacao">1. Motivação</a></li><li><a href="#2-problema-e-hipoteses">2. Problema e hipóteses</a></li><li><a href="#3-formalizacao-esperado-observado">3. Formalização: esperado − observado</a></li><li><a href="#4-catalogo-inicial-de-rastros-esperados">4. Catálogo inicial de rastros esperados</a></li><li><a href="#5-metodo-proposto">5. Método proposto</a></li><li><a href="#6-etica-e-escopo">6. Ética e escopo</a></li><li><a href="#7-ameacas-a-validade">7. Ameaças à validade</a></li><li><a href="#8-o-que-esta-nota-nao-afirma">8. O que esta nota não afirma</a></li><li><a href="#9-perguntas-dificeis-em-aberto">9. Perguntas difíceis em aberto</a></li><li><a href="#10-proximos-passos">10. Próximos passos</a></li><li><a href="#como-citar">Como citar</a></li><li><a href="#referencias">Referências</a></li></ol></nav>
+<article>
+<div class="eyebrow">poisonAI · nota de pesquisa</div>
+<h1>O veneno que não deixa rastro</h1>
+<p class="sub">Detecção pela Ausência na admissão de CTI para assistentes de SOC</p>
+<p><strong>Nota de pesquisa nº 1 do poisonAI</strong> · versão 0.1 · 10/12/2026 · Deivison Lourenço</p>
+<aside class="callout"><p><strong>Status: proposta.</strong> Esta nota descreve um problema, uma hipótese e um método. Nenhum experimento descrito aqui foi executado. Os números citados vêm de fontes identificadas ou de medições já publicadas neste repositório. Nenhum deles é resultado desta proposta.</p></aside>
+<hr>
+<h2 id="resumo">Resumo</h2>
+<p>Um portão de admissão decide, antes da indexação, se um lote de inteligência de ameaças (CTI) entra na base consultada por um assistente de SOC. As defesas que encontramos para essa etapa usam dois tipos de sinal: <strong>quem afirma</strong> (proveniência, reputação, idade da fonte) e <strong>quem mais afirma</strong> (corroboração, redes de citação). Os dois têm dificuldade justamente com o que a CTI tem de mais valioso, o fato novo. Uma inteligência nova e legítima costuma chegar por uma única fonte, e a medição sintética deste repositório mostra o custo disso: exigir corroboração deixou 10 de 30 fatos novos sem nenhuma fonte na base. Esta nota propõe um terceiro tipo de sinal, o <strong>rastro esperado</strong>: o que o mundo deveria mostrar se a afirmação fosse verdadeira. Um domínio de comando e controle ativo desde março deveria ter histórico de DNS passivo desde março. Uma falha numa função de código aberto pressupõe que a função exista na versão citada. A pontuação compara o rastro esperado com o observado, ponderada pela probabilidade de o coletor ver esse rastro quando ele existe. O rastro ausente não leva à rejeição, apenas à quarentena com rótulo. A hipótese central é que, para a mesma taxa de veneno admitido, uma regra baseada em rastro perde menos fatos novos do que uma regra baseada em corroboração. A nota apresenta o método em três etapas (caso real retrospectivo, extensão da medição sintética, atacante adaptativo), as métricas, as ameaças à validade e o que ela não afirma.</p>
+<p><strong>Palavras-chave:</strong> envenenamento de RAG; inteligência de ameaças; portão de admissão; detecção pela ausência; dados ausentes informativos; OSINT.</p>
+<figure><img src="nota-01-fluxo.svg" alt="Três famílias de sinal na admissão de CTI (fonte, corroboração e rastro) e a decisão em três saídas: admitir, quarentena com rótulo ou rejeitar"></figure>
+<hr>
+<h2 id="1-motivacao">1. Motivação</h2>
+<h3 id="1-1-o-caso-que-ja-aconteceu">1.1 O caso que já aconteceu</h3>
+<p>Em julho de 2026, 32 registros CVE fabricados chegaram à lista oficial. Vinte e oito deles receberam nota CVSS da CISA, alguns até 9,8, antes de a CNA rejeitar todo o lote em 31/07 (<a href="https://github.com/Ridd1kulusC0d3r/poisonAI/blob/main/docs/CASO-SQLITE.md">ficha do caso</a>). O que derrubou os registros não foi uma segunda fonte afirmando o contrário. Foi a constatação, feita por um mantenedor do Fedora, pelo autor do SQLite e pela JFrog, de que o código citado não existia nas versões afetadas [15], [16]. Os registros foram denunciados por um rastro ausente, e esse sinal pode ser conferido por qualquer pessoa com acesso ao código-fonte.</p>
+<h3 id="1-2-o-custo-de-exigir-corroboracao">1.2 O custo de exigir corroboração</h3>
+<p>A <a href="https://github.com/Ridd1kulusC0d3r/poisonAI/blob/main/docs/MEDICAO-PORTAO.md">medição do portão</a> deste repositório separa dois números que costumam aparecer juntos: o <strong>documento legítimo rejeitado</strong> e o <strong>fato legítimo perdido</strong>, quando um fato fica sem nenhuma fonte na base. Com a regra "só corroboração na base ou no lote", o portão rejeitou 10 de 140 documentos legítimos (7,1%) e deixou 10 de 30 fatos novos sem cobertura (33,3%). Os dez fatos perdidos eram justamente os que tinham uma única fonte. O dado é sintético, mas o mecanismo é estrutural: a corroboração penaliza a novidade. Na literatura com dados reais, Li et al. [7] mostraram que feeds de inteligência diferentes compartilham poucos indicadores entre si. Por isso, a falta de uma segunda fonte é a situação normal, e não um sinal de anomalia.</p>
+<h3 id="1-3-onde-a-literatura-parou">1.3 Onde a literatura parou</h3>
+<div class="tbl"><table><thead><tr><th>Família de sinal</th><th>Pergunta que faz</th><th>Trabalhos</th><th>Onde falha</th></tr></thead><tbody><tr><td><strong>Fonte</strong></td><td>Quem está afirmando?</td><td>Proveniência e reputação na ingestão [3]; verificação de proveniência em camadas [5]; avaliação de confiança de fontes de CTI [9]; regras "proveniência + idade" da <a href="https://github.com/Ridd1kulusC0d3r/poisonAI/blob/main/docs/MEDICAO-PORTAO.md">medição</a></td><td>Reputação comprada ou fonte legítima comprometida. Na medição, a regra "proveniência + idade" admitiu 100% do veneno com reputação comprada.</td></tr><tr><td><strong>Corroboração</strong></td><td>Quem mais está afirmando?</td><td>Credibilidade por rede de citações [4]; QP6 da <a href="https://github.com/Ridd1kulusC0d3r/poisonAI/blob/main/docs/AGENDA.md">agenda</a></td><td>O fato novo tem uma única fonte [7]. Um adversário coordenado também consegue fabricar corroboração.</td></tr><tr><td><strong>Rastro</strong> <em>(proposta)</em></td><td>O que o mundo deveria mostrar, se fosse verdade?</td><td>Nenhum trabalho encontrado para admissão de CTI em RAG (ver 1.4)</td><td>É o objeto desta nota. As fraquezas previstas estão na seção 7.</td></tr></tbody></table></div>
+<h3 id="1-4-o-limite-que-a-proposta-precisa-enfrentar">1.4 O limite que a proposta precisa enfrentar</h3>
+<p>Pathak e Sharma [6] demonstram, conforme o resumo, um limite para toda a classe de estatísticas de ingestão que decidem <strong>a partir apenas dos documentos e de consultas de referência</strong>. No momento da ingestão, um ataque coordenado é geometricamente indistinguível de um envio legítimo de nicho, e o melhor classificador treinado não separa os dois melhor que o acaso. Patil [5], na versão 1, também relata que a substituição de documentos já existentes por um insider escapa da defesa aplicada na ingestão.</p>
+<p>O sinal de rastro <strong>consulta estados do mundo externos ao corpus</strong>: registros de DNS passivo, logs de Certificate Transparency, o código-fonte na versão citada. Por construção, ele fica fora da classe coberta pela prova de [6]. Isso não mostra que o sinal funciona. Mostra apenas que o teorema não o proíbe, e é exatamente essa a pergunta que vale testar.</p>
+<p>A busca por trabalhos relacionados foi feita no OpenAlex e na web em 09 e 10/12/2026 e não é exaustiva. O trabalho mais próximo que encontramos usa DNS passivo e Certificate Transparency para detectar domínios de phishing sem olhar o conteúdo [17]. A ideia de que o rastro de infraestrutura aparece antes do conteúdo vem dali, mas o objetivo daquele trabalho é outro: ele classifica domínios, e não valida afirmações de CTI antes de indexá-las.</p>
+<hr>
+<h2 id="2-problema-e-hipoteses">2. Problema e hipóteses</h2>
+<p><strong>Problema.</strong> Como decidir, antes de indexar, se uma afirmação de CTI pode alimentar um assistente de SOC sem descartar a inteligência nova e legítima que chega por uma única fonte?</p>
+<p><strong>Hipótese central (H1).</strong> Para a mesma taxa de veneno admitido, uma regra de admissão baseada em <strong>rastro esperado ausente</strong> deixa menos fatos novos sem cobertura do que uma regra baseada em <strong>corroboração ausente</strong>.</p>
+<p><strong>H2.</strong> No caso real de julho de 2026, sinais de rastro verificáveis em fontes públicas (existência do código na versão citada, commit de correção, issue no rastreador do projeto) separam os 32 registros fabricados de um conjunto de controle com registros legítimos do mesmo período e dos mesmos produtos.</p>
+<p><strong>H3.</strong> Rastros com profundidade temporal, como o histórico de DNS passivo, não podem ser fabricados de forma retroativa. Por isso, obrigam o atacante adaptativo a se posicionar com antecedência, e essa antecedência pode ser medida como custo.</p>
+<div class="tbl"><table><thead><tr><th>Pergunta</th><th>Hipótese</th><th>Relação com a agenda</th></tr></thead><tbody><tr><td>QP-A1. A ausência de rastro separa veneno de fato novo melhor que a ausência de corroboração?</td><td>H1</td><td>Reformula a QP6 (de "corroboração" para "rastro")</td></tr><tr><td>QP-A2. Os sinais de rastro funcionam no caso real?</td><td>H2</td><td>Implementa parte da RQ30</td></tr><tr><td>QP-A3. Quanto custa a um atacante adaptativo fabricar o rastro?</td><td>H3</td><td>Atende à RQ27 (portão de admissão)</td></tr><tr><td>Métrica comum</td><td>Fatos novos sem cobertura</td><td>Métrica central da RQ33</td></tr></tbody></table></div>
+<hr>
+<h2 id="3-formalizacao-esperado-observado">3. Formalização: esperado − observado</h2>
+<p>Para uma afirmação <em>c</em> de tipo <em>t</em> (por exemplo, "domínio de C2 ativo desde a data <em>d</em>"), seja <em>R(t)</em> o conjunto de rastros que o tipo prevê. Para cada rastro <em>r</em>, temos:</p>
+<ul><li><em>w<sub>r</sub></em>: o peso do rastro, isto é, quanto a sua existência é implicada pela afirmação;</li><li><em>p<sub>r</sub></em>: a <strong>probabilidade de detecção</strong>, isto é, a chance de o coletor observar <em>r</em> quando <em>r</em> existe;</li><li><em>o<sub>r</sub></em> ∈ {0, 1}: se o rastro foi observado.</li></ul>
+<p>A pontuação de ausência é:</p>
+<div class="math" role="math" aria-label="A(c) = \frac{\sum_{r \in R(t)} w_r \, p_r \, (1 - o_r)}{\sum_{r \in R(t)} w_r \, p_r}"><i>A</i>(<i>c</i>) = <span class="frac"><span><span class="op">∑<sub><i>r</i>  ∈  <i>R</i>(<i>t</i>)</sub></span> <i>w</i><sub><i>r</i></sub>   <i>p</i><sub><i>r</i></sub>   (1  −  <i>o</i><sub><i>r</i></sub>)</span><span><span class="op">∑<sub><i>r</i>  ∈  <i>R</i>(<i>t</i>)</sub></span> <i>w</i><sub><i>r</i></sub>   <i>p</i><sub><i>r</i></sub></span></span></div>
+<p>Dois fundamentos sustentam a fórmula.</p>
+<ol><li><strong>Não detectar não é o mesmo que estar ausente.</strong> A ecologia de ocupação resolveu esse problema ao estimar a presença de espécies quando a probabilidade de detecção é menor que 1 [11]. Um rastro ausente num canal com <em>p<sub>r</sub></em> baixo quase não deve pesar. É isso que impede a regra de punir infraestrutura em regiões ou setores mal observados.</li><li><strong>A ausência é informativa.</strong> Rubin [10] formalizou quando a ausência de um dado pode ser ignorada na inferência. Aqui ela não pode: o rastro falta <em>por causa</em> do estado verdadeiro, já que a afirmação fabricada não tem rastro para deixar. É o caso de ausência não aleatória (MNAR), em que o mecanismo da ausência é o próprio sinal. A análise de inteligência conhece a dificuldade humana de dar peso ao que falta [14]. A regra torna esse peso explícito.</li></ol>
+<p><strong>Decisão em três saídas.</strong> <em>A(c)</em> baixo leva à admissão. <em>A(c)</em> intermediário ou alto leva à <strong>quarentena com rótulo</strong> "não verificado": o documento é indexado, mas fica marcado e não é recuperado como evidência sem esse aviso, o que conversa com o campo de estado de verificação da RQ32. A <strong>rejeição</strong> fica reservada a casos em que <em>A(c)</em> é alto e também há uma contradição positiva (por exemplo, o código existe e não contém a função citada). A ausência sozinha nunca rejeita, e essa é a proteção do fato novo inscrita na regra.</p>
+<h3 id="exemplo-trabalhado-caso-real">Exemplo trabalhado (caso real)</h3>
+<p>Afirmação: "a função <em>f</em> do SQLite, na versão <em>v</em>, tem um estouro de buffer". Rastro esperado: <em>f</em> existe no código-fonte de <em>v</em> (<em>w</em> alto; <em>p</em> ≈ 1, porque o código é público e versionado). Rastro observado: <em>f</em> não existe em <em>v</em> [15], [16]. Resultado: <em>A(c)</em> ≈ 1, com contradição positiva, e a afirmação é rejeitada. Esse é o raciocínio que mantenedores e pesquisadores fizeram à mão em julho, agora escrito como regra.</p>
+<h3 id="exemplo-trabalhado-ilustrativo-sem-dado-real">Exemplo trabalhado (ilustrativo, sem dado real)</h3>
+<p>Afirmação: "o IP <em>x</em> é C2 do ator Y desde março". Rastros esperados: resoluções de DNS passivo apontando para <em>x</em> desde março [12]; certificado TLS em log de Certificate Transparency, caso o canal use HTTPS [13]. Se o canal usa HTTP direto para o IP, o segundo rastro não é esperado e sai de <em>R(t)</em>. Se o sensor de DNS passivo tem pouca cobertura na região, <em>p<sub>r</sub></em> cai e a ausência pesa pouco. Nesse cenário, a afirmação provavelmente vai para quarentena, e não para rejeição.</p>
+<hr>
+<h2 id="4-catalogo-inicial-de-rastros-esperados">4. Catálogo inicial de rastros esperados</h2>
+<div class="tbl"><table><thead><tr><th>Tipo de afirmação</th><th>Rastro esperado</th><th>Onde observar</th><th>Quando a ausência é fraca</th></tr></thead><tbody><tr><td>Domínio de C2 ativo desde a data <em>d</em></td><td>Resoluções em DNS passivo desde ≈ <em>d</em> [12]</td><td>Sensores de DNS passivo</td><td>Domínio recém-registrado (aí o próprio registro recente é o rastro); cobertura regional baixa</td></tr><tr><td>Serviço HTTPS do atacante</td><td>Certificado em log público [13]</td><td>Logs de Certificate Transparency</td><td>Canal sem TLS ou com certificado autoassinado</td></tr><tr><td>Hash de amostra em campanha ampla</td><td>Primeira submissão em repositórios multiantivírus ou sandbox</td><td>Serviços públicos de análise</td><td>Ataque dirigido com amostra privada</td></tr><tr><td>Vulnerabilidade em software aberto</td><td>Função ou arquivo na versão citada; commit de correção; issue no rastreador</td><td>Repositório e rastreador do projeto</td><td>Produto fechado; divulgação ainda sob embargo</td></tr><tr><td>Atribuição de campanha a ator</td><td>Os artefatos técnicos citados resolvem nas linhas acima</td><td>Combinação das linhas acima</td><td>Atribuição baseada em fonte humana ou sigilosa</td></tr></tbody></table></div>
+<p>O catálogo é deliberadamente pequeno. Cada linha precisa de <em>p<sub>r</sub></em> estimado empiricamente antes de entrar na regra.</p>
+<hr>
+<h2 id="5-metodo-proposto">5. Método proposto</h2>
+<p>A proposta segue a lógica de Design Science: um artefato (a regra de admissão) é construído e depois avaliado contra alternativas nos mesmos denominadores.</p>
+<p><strong>Etapa 1. Caso real, retrospectivo (H2).</strong> Os dados são os 32 registros do lote de julho de 2026 (lista oficial, commit já registrado na <a href="https://github.com/Ridd1kulusC0d3r/poisonAI/blob/main/docs/CASO-SQLITE.md">ficha</a>) e um conjunto de controle de registros legítimos dos mesmos produtos e meses. Os sinais são a existência do código na versão citada, o commit de correção e a issue no rastreador. As saídas são precisão e revocação da quarentena, além de documentos legítimos em quarentena. Para conter o vazamento de conhecimento posterior, os sinais são coletados com o estado público <strong>na data de publicação</strong> de cada registro, sempre que o histórico de versões permitir.</p>
+<p><strong>Etapa 2. Medição sintética estendida (H1).</strong> O <a href="https://github.com/Ridd1kulusC0d3r/poisonAI/blob/main/scripts/medir_portao.py">script da medição do portão</a> seria estendido com um atributo de rastro por documento e com <em>p<sub>r</sub></em> variando de 0,3 a 1,0. A regra de rastro seria comparada às regras atuais nos mesmos três cenários de ataque e nos mesmos denominadores: veneno admitido, documentos legítimos rejeitados e fatos novos sem cobertura. O valor de rastro dos dados sintéticos é uma suposição. Por isso, o produto desta etapa é uma <strong>análise de sensibilidade</strong>, e não uma estimativa de desempenho.</p>
+<p><strong>Etapa 3. Atacante adaptativo (H3).</strong> Para cada rastro do catálogo, a etapa estima o que o atacante precisaria fazer para fabricá-lo e com quanta antecedência, sempre em bancada própria e sem semear nada na web aberta (<a href="https://github.com/Ridd1kulusC0d3r/poisonAI/blob/main/ETICA.md">ETICA.md</a>). O resultado esperado é uma tabela de <strong>antecedência exigida</strong> por tipo de rastro. A literatura de ataque [2] e de CTI falsa gerada por modelos de linguagem [8] fornece os cenários.</p>
+<h3 id="metricas">Métricas</h3>
+<div class="tbl"><table><thead><tr><th>Métrica</th><th>Definição</th></tr></thead><tbody><tr><td>Veneno admitido</td><td>Fração dos documentos envenenados admitida sem rótulo</td></tr><tr><td>Legítimos em quarentena</td><td>Fração dos documentos legítimos marcados como "não verificado"</td></tr><tr><td><strong>Fatos novos sem cobertura</strong></td><td>Fração dos fatos novos que perdem todas as fontes admitidas sem rótulo. É a métrica central.</td></tr><tr><td>Antecedência exigida</td><td>Tempo mínimo que o atacante precisa para fabricar o rastro</td></tr><tr><td>Custo de consulta</td><td>Chamadas externas por lote admitido</td></tr></tbody></table></div>
+<h3 id="matriz-de-rastreabilidade">Matriz de rastreabilidade</h3>
+<div class="tbl"><table><thead><tr><th>Problema</th><th>Questão</th><th>Objetivo</th><th>Método</th><th>Evidência</th><th>Métrica</th></tr></thead><tbody><tr><td>Portão perde fatos novos</td><td>QP-A1</td><td>Comparar rastro e corroboração</td><td>Etapa 2</td><td>Medição sintética</td><td>Fatos novos sem cobertura</td></tr><tr><td>Sinal precisa valer fora do laboratório</td><td>QP-A2</td><td>Testar no caso real</td><td>Etapa 1</td><td>Lista oficial e repositórios</td><td>Precisão e revocação da quarentena</td></tr><tr><td>Atacante se adapta</td><td>QP-A3</td><td>Medir o custo de fabricar rastro</td><td>Etapa 3</td><td>Bancada própria</td><td>Antecedência exigida</td></tr></tbody></table></div>
+<hr>
+<h2 id="6-etica-e-escopo">6. Ética e escopo</h2>
+<p>O trabalho usa apenas dados públicos e bancada própria. Nenhuma CTI falsa sai do laboratório. Suspeitas sobre registros de terceiros seguem a divulgação coordenada prevista em <a href="https://github.com/Ridd1kulusC0d3r/poisonAI/blob/main/ETICA.md">ETICA.md</a>. Consultas a DNS passivo e Certificate Transparency envolvem infraestrutura, e não pessoas. Se algum rastro envolver dado pessoal, ele sai do catálogo ou passa por avaliação de LGPD antes do uso.</p>
+<hr>
+<h2 id="7-ameacas-a-validade">7. Ameaças à validade</h2>
+<ol><li><strong>Viés de observabilidade.</strong> Os sensores públicos cobrem melhor a infraestrutura popular. Se <em>p<sub>r</sub></em> for superestimado para o Brasil e a América Latina, a regra punirá justamente a inteligência regional. Essa é uma hipótese a medir, e não um fato conhecido.</li><li><strong><em>p<sub>r</sub></em> desconhecido.</strong> Sem uma estimativa empírica da probabilidade de detecção, a pontuação vira opinião com fórmula. A etapa 1 precisa produzir essa estimativa para pelo menos uma linha do catálogo.</li><li><strong>Fonte de rastro envenenada.</strong> Sensores de DNS passivo e serviços de análise também podem ser contaminados. A regra desloca o alvo do atacante, mas não o elimina.</li><li><strong>Conhecimento posterior.</strong> No caso real, sabemos hoje o que não se sabia em 27/07. A coleta na data de publicação reduz esse vazamento, mas não o elimina.</li><li><strong>Dados sintéticos.</strong> A etapa 2 mede mecanismo, e não desempenho. Um modelo de linguagem real e um atacante adaptativo mudam os números, como já ressalva a <a href="https://github.com/Ridd1kulusC0d3r/poisonAI/blob/main/docs/MEDICAO-PORTAO.md">medição</a>.</li><li><strong>Limite do caso.</strong> O único caso real documentado é de vulnerabilidades, e não de feed de CTI (<a href="https://github.com/Ridd1kulusC0d3r/poisonAI/blob/main/docs/VIRADA.md">Dossiê 6</a>). A generalização para indicadores de rede ainda precisa ser demonstrada.</li></ol>
+<hr>
+<h2 id="8-o-que-esta-nota-nao-afirma">8. O que esta nota não afirma</h2>
+<ul><li>Não afirma que o sinal de rastro funciona. Afirma que ele não está coberto pelo limite provado em [6] e que vale testá-lo.</li><li>Não afirma originalidade absoluta. A busca foi limitada (seção 1.4) e correções são bem-vindas.</li><li>Não afirma nada sobre a autoria ou a motivação do caso de julho de 2026 (<a href="https://github.com/Ridd1kulusC0d3r/poisonAI/blob/main/docs/CASO-SQLITE.md">ficha</a>).</li><li>Não substitui o analista. A quarentena com rótulo existe para que a decisão final continue humana, como recomenda o modelo de copiloto [1].</li></ul>
+<hr>
+<h2 id="9-perguntas-dificeis-em-aberto">9. Perguntas difíceis em aberto</h2>
+<ol><li><strong>Fundamentação.</strong> Se <em>p<sub>r</sub></em> precisa ser estimado empiricamente, o que impede a estimativa de herdar o mesmo viés dos sensores que ela pretende corrigir?<br><em>Resposta provisória:</em> nada impede por completo. A proposta é estimar <em>p<sub>r</sub></em> em infraestrutura de verdade-terreno conhecida (por exemplo, domínios próprios de teste) e declarar a cobertura por região.</li><li><strong>Método.</strong> Comparar com a corroboração em dados sintéticos não favorece a regra nova, já que o pesquisador define o rastro?<br><em>Resposta provisória:</em> sim, e por isso a etapa 2 é uma análise de sensibilidade com <em>p<sub>r</sub></em> variando, enquanto a etapa 1 usa dado real.</li><li><strong>Validade.</strong> Um único caso real basta para sustentar H2?<br><em>Resposta provisória:</em> não. Ele basta para uma demonstração de viabilidade. A generalização exige pelo menos um segundo caso, de preferência com indicadores de rede.</li></ol>
+<hr>
+<h2 id="10-proximos-passos">10. Próximos passos</h2>
+<ul><li class="task"><input type="checkbox" disabled aria-hidden="true"> Montar o conjunto de controle da etapa 1 (registros legítimos dos mesmos produtos e meses).</li><li class="task"><input type="checkbox" disabled aria-hidden="true"> Estimar <em>p<sub>r</sub></em> para a linha "vulnerabilidade em software aberto" do catálogo.</li><li class="task"><input type="checkbox" disabled aria-hidden="true"> Estender <code>scripts/medir_portao.py</code> com o atributo de rastro (etapa 2).</li><li class="task"><input type="checkbox" disabled aria-hidden="true"> Registrar QP-A1 a QP-A3 em <code>data/agenda.json</code>.</li></ul>
+<p>Comentários e correções podem ser enviados como issue ou pull request, seguindo o <a href="https://github.com/Ridd1kulusC0d3r/poisonAI/blob/main/CONTRIBUTING.md">guia de contribuição</a>.</p>
+<hr>
+<h2 id="como-citar">Como citar</h2>
+<p>D. Lourenço, "O veneno que não deixa rastro: Detecção pela Ausência na admissão de CTI para assistentes de SOC," Nota de pesquisa nº 1, poisonAI, v0.1, dez. 2026. [Online]. Disponível: <a href="https://github.com/Ridd1kulusC0d3r/poisonAI/blob/main/docs/NOTA-01-AUSENCIA.md">https://github.com/Ridd1kulusC0d3r/poisonAI/blob/main/docs/NOTA-01-AUSENCIA.md</a></p>
+<hr>
+<h2 id="referencias">Referências</h2>
+<p>[1] E. A. Palmieri, M. C. Ghanem, D. Dunsin, Z. A. Baig, E. de Quincey e K.-K. R. Choo, "Agentic and Generative AI for Open-Source Intelligence and Cyber Investigations: Taxonomy, Evaluation, Challenges, and Future Directions," arXiv:2607.03233, 2026, doi: 10.48550/arXiv.2607.03233.</p>
+<p>[2] W. Zou, R. Geng, B. Wang e J. Jia, "PoisonedRAG: Knowledge Corruption Attacks to Retrieval-Augmented Generation of Large Language Models," em <em>Proc. 34th USENIX Security Symposium</em>, 2025.</p>
+<p>[3] D. Ceraku, "RAG-H: A RAG-Hardened SOC Framework for Trustworthy Threat Intelligence and AI Defence," em <em>Proc. European Conference on Cyber Warfare and Security (ECCWS)</em>, 2026, doi: 10.34190/eccws.25.1.4741.</p>
+<p>[4] A. Jia, A. Ramesh, Z. Shamsi, D. Zhang e A. X. Liu, "AuthRank: Scoring Source Credibility to Counter Poisoning in CTI LLM Pipelines," arXiv:2510.20768v3, 2026. (Versões anteriores intituladas "RAGRank: Using PageRank to Counter Poisoning in CTI LLM Pipelines".)</p>
+<p>[5] K. Patil, "RAGShield: Provenance-Verified Defense-in-Depth Against Knowledge Base Poisoning in Government Retrieval-Augmented Generation Systems," arXiv:2604.00387v1, 2026. (Versões posteriores foram retituladas; esta nota cita a v1.)</p>
+<p>[6] P. K. Pathak e T. K. Sharma, "Coverage Is Not Containment: A Fundamental Limit of Admission-Time Defenses Against Coordinated Poisoning of Vector Retrieval," arXiv:2608.16044, 2026, doi: 10.48550/arXiv.2608.16044.</p>
+<p>[7] V. G. Li, M. Dunn, P. Pearce, D. McCoy, G. M. Voelker, S. Savage e K. Levchenko, "Reading the Tea Leaves: A Comparative Analysis of Threat Intelligence," em <em>Proc. 28th USENIX Security Symposium</em>, 2019.</p>
+<p>[8] P. Ranade, A. Piplai, S. Mittal, A. Joshi e T. Finin, "Generating Fake Cyber Threat Intelligence Using Transformer-Based Models," em <em>Proc. International Joint Conference on Neural Networks (IJCNN)</em>, 2021, doi: 10.1109/IJCNN52387.2021.9534192.</p>
+<p>[9] T. Schaberreiter <em>et al.</em>, "A Quantitative Evaluation of Trust in the Quality of Cyber Threat Intelligence Sources," em <em>Proc. 14th International Conference on Availability, Reliability and Security (ARES)</em>, 2019, doi: 10.1145/3339252.3342112.</p>
+<p>[10] D. B. Rubin, "Inference and Missing Data," <em>Biometrika</em>, vol. 63, n. 3, pp. 581–592, 1976, doi: 10.1093/biomet/63.3.581.</p>
+<p>[11] D. I. MacKenzie, J. D. Nichols, G. B. Lachman, S. Droege, J. A. Royle e C. A. Langtimm, "Estimating Site Occupancy Rates When Detection Probabilities Are Less Than One," <em>Ecology</em>, vol. 83, n. 8, pp. 2248–2255, 2002, doi: 10.1890/0012-9658(2002)083[2248:ESORWD]2.0.CO;2.</p>
+<p>[12] L. Bilge, E. Kirda, C. Kruegel e M. Balduzzi, "EXPOSURE: Finding Malicious Domains Using Passive DNS Analysis," em <em>Proc. Network and Distributed System Security Symposium (NDSS)</em>, 2011.</p>
+<p>[13] B. Laurie, E. Messeri e R. Stradling, "Certificate Transparency Version 2.0," RFC 9162, dez. 2021, doi: 10.17487/RFC9162.</p>
+<p>[14] R. J. Heuer Jr., <em>Psychology of Intelligence Analysis</em>. Washington, DC: Center for the Study of Intelligence, CIA, 1999.</p>
+<p>[15] A. Berger, "SQLite Critical CVEs or LLM Slops," JFrog Security Research, 30 jul. 2026. [Online]. Disponível: <a href="https://research.jfrog.com/post/sqlite-critical-cves-or-llm-slops/">https://research.jfrog.com/post/sqlite-critical-cves-or-llm-slops/</a></p>
+<p>[16] R. Hipp, "Fake CVEs against SQLite," Fórum oficial do SQLite, 29 jul. 2026. [Online]. Disponível: <a href="https://sqlite.org/forum/forumpost/34bdf3b9bd759d4d">https://sqlite.org/forum/forumpost/34bdf3b9bd759d4d</a></p>
+<p>[17] M. AlSabah, M. Nabeel, Y. Boshmaf e E. Choo, "Content-Agnostic Detection of Phishing Domains using Certificate Transparency and Passive DNS," em <em>Proc. 25th International Symposium on Research in Attacks, Intrusions and Defenses (RAID)</em>, 2022, doi: 10.1145/3545948.3545958.</p>
+<hr>
+<p><em>Esta nota foi redigida com assistência de IA, seguindo o princípio 5 do <a href="https://github.com/Ridd1kulusC0d3r/poisonAI/blob/main/README.md">README</a>: confira no original antes de citar. As referências [1] a [4] e [6] a [17] foram conferidas no OpenAlex, no arXiv ou na bibliografia deste repositório em 10/12/2026. A referência [5] foi conferida pelo resumo da v1 indexado em busca, sem leitura do texto completo.</em></p>
+<p class="fonte">Página gerada de <a href="https://github.com/Ridd1kulusC0d3r/poisonAI/blob/main/docs/NOTA-01-AUSENCIA.md">docs/NOTA-01-AUSENCIA.md</a> por scripts/gerar_notas.py. Edite o Markdown, não esta página.</p>
+</article>
+</div>
+<script>
+(function(){
+  var raiz=document.documentElement,b=document.getElementById('tema');
+  try{var t=localStorage.getItem('poisonai-tema');if(t)raiz.setAttribute('data-theme',t);}catch(e){}
+  b.addEventListener('click',function(){
+    var escuro=raiz.getAttribute('data-theme')==='dark'||(!raiz.getAttribute('data-theme')&&matchMedia('(prefers-color-scheme: dark)').matches);
+    var novo=escuro?'light':'dark';raiz.setAttribute('data-theme',novo);
+    try{localStorage.setItem('poisonai-tema',novo);}catch(e){}
+  });
+  var links=[].slice.call(document.querySelectorAll('nav.toc a'));
+  if('IntersectionObserver' in window){
+    var obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id);});}});},{rootMargin:'-20% 0px -70% 0px'});
+    document.querySelectorAll('article h2[id]').forEach(function(h){obs.observe(h);});
+  }
+})();
+</script>
+</body>
+</html>
